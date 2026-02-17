@@ -1,9 +1,14 @@
 document.getElementById("contactForm").addEventListener("submit", async function (e) {
-  e.preventDefault();
+  e.preventDefault(); // Prevent default form submission
 
-  const name = this.name.value;
-  const email = this.email.value;
-  const message = this.message.value;
+  const name = this.name.value.trim();
+  const email = this.email.value.trim();
+  const message = this.message.value.trim();
+
+  if (!name || !email || !message) {
+    document.getElementById("responseMessage").innerHTML = "Please fill in all fields.";
+    return;
+  }
 
   try {
     const response = await fetch("https://module5-api-backend.onrender.com/contact", {
@@ -20,14 +25,15 @@ document.getElementById("contactForm").addEventListener("submit", async function
       throw new Error(data.error || "Server error");
     }
 
-    document.getElementById("responseMessage").innerHTML =
-      data.response;
+    // Display success message
+    document.getElementById("responseMessage").innerHTML = `<strong>${data.response}</strong>`;
 
+    // Clear form
     this.reset();
 
   } catch (err) {
     document.getElementById("responseMessage").innerHTML =
       "Server error. Please try again later.";
-    console.error(err);
+    console.error("Error submitting form:", err);
   }
 });
